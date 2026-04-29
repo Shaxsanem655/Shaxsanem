@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Login Animaciya</title>
+    <link rel="stylesheet" href="1.css">
+</head>
+<body>
+
+    <div class="container">
+        <div class="card" id="loginCard">
+            <h2>Kirisiw</h2>
+            
+            <div class="input-group">
+                <input type="text" id="login" placeholder="Login (tek háripler)" 
+                       oninput="this.value = this.value.replace(/[0-9]/g, '')">
+            </div>
+            
+            <div class="input-group">
+                <input type="text" id="password" placeholder="Parol (tek sanlar)" 
+                       oninput="this.value = this.value.replace(/[^0-9]/g, '')">
+            </div>
+            
+            <div class="actions">
+                <a href="javascript:void(0)" onclick="triggerAnimation()">Parol umitildi?</a>
+                <button onclick="triggerAnimation()">Send</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function triggerAnimation() {
+            const card = document.getElementById('loginCard');
+            
+            // Animaciyanı qosıw
+            card.classList.add('rotating');
+
+            // Animaciya ortasında (400ms) maǵlıwmatlardı tazalaw
+            setTimeout(() => {
+                document.getElementById('login').value = "";
+                document.getElementById('password').value = "";
+            }, 400);
+
+            // Animaciya tawsılǵanda klasstı alıp taslaw (qayta isletiw ushın)
+            setTimeout(() => {
+                card.classList.remove('rotating');
+            }, 800);
+        }
+    </script>
+</body>
+</html>
+
+
